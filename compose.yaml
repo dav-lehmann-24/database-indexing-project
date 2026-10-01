@@ -1,0 +1,44 @@
+services:
+    mongodb:
+        image: mongo:8.0
+        container_name: indexing-mongodb
+        restart: unless-stopped
+        ports:
+            - "27017:27017"
+        environment:
+            MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USERNAME}
+            MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD}
+
+        volumes:
+            - mongodb_data:/data/db
+
+        networks:
+            - indexing-network
+    
+    neo4j:
+        image: neo4j:2026.09.0-community
+        container_name: indexing-neo4j
+        restart: unless-stopped
+
+        ports:
+            - "7474:7474"
+            - "7687:7687"
+
+        environment:
+            NEO4J_AUTH: ${NEO4J_USERNAME}/${NEO4J_PASSWORD}
+
+        volumes:
+            - neo4j_data:/data
+            - neo4j_logs:/logs
+        
+        networks:
+            - indexing-network
+        
+volumes:
+    mongodb_data:
+    neo4j_data:
+    neo4j_logs:
+
+networks:
+    indexing-network:
+        driver: bridge
