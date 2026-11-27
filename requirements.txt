@@ -1,0 +1,6 @@
+pymongo
+neo4j
+faker
+python-dotenv
+pandas
+matplotlib

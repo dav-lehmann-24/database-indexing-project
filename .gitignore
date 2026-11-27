@@ -1,1 +1,13 @@
+# Environment
 .env
+
+# LaTeX build output
+docs/paper/build/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Generated datasets
+data/generated/
