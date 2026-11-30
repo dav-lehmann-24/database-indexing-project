@@ -11,3 +11,10 @@ __pycache__/
 
 # Generated datasets
 data/generated/
+
+# Benchmark results (if any, selectively committed)
+results/
+
+# Windows
+Thumbs.db
+Desktop.ini
