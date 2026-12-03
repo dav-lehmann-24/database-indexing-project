@@ -1,0 +1,89 @@
+{
+  "metrics": {
+    "operators": [
+      "ProduceResults@neo4j",
+      "Projection@neo4j",
+      "NodeIndexSeek@neo4j"
+    ],
+    "index_used": true,
+    "db_hits": 151025,
+    "result_count": 18878
+  },
+  "plan": {
+    "args": {
+      "GlobalMemory": 64,
+      "planner-impl": "IDP",
+      "Memory": 0,
+      "string-representation": "Cypher 25\n\nPlanner COST\n\nRuntime SLOTTED\n\nRuntime version 2026.09.0\n\n+-----------------+----+------------------------------------------------------------------------------------------------------+----------------+-------+---------+----------------+------------------------+--------------------------+\n| Operator        | Id | Details                                                                                              | Estimated Rows | Rows  | DB Hits | Memory (Bytes) | Page Cache Hits/Misses | Indexes Used             |\n+-----------------+----+------------------------------------------------------------------------------------------------------+----------------+-------+---------+----------------+------------------------+--------------------------+\n| +ProduceResults |  0 | person                                                                                               |            198 | 18878 |       0 |              0 |                    0/0 |                          |\n| |               +----+------------------------------------------------------------------------------------------------------+----------------+-------+---------+----------------+------------------------+--------------------------+\n| +Projection     |  1 | PropertiesUsingCachedProperties(Variable(p),Set(CachedProperty(Variable(p),Variable(p),PropertyKeyNa |            198 | 18878 |  132146 |                |                    0/0 |                          |\n| |               |    | me(city),NODE_TYPE,false,true), CachedProperty(Variable(p),Variable(p),PropertyKeyName(age),NODE_TYP |                |       |         |                |                        |                          |\n| |               |    | E,false,true))) AS person                                                                            |                |       |         |                |                        |                          |\n| |               +----+------------------------------------------------------------------------------------------------------+----------------+-------+---------+----------------+------------------------+--------------------------+\n| +NodeIndexSeek  |  2 | RANGE INDEX p:BenchmarkPerson(city, age) WHERE city = $city AND age > $age, cache[p.city], cache[p.a |            198 | 18878 |   18879 |                |                    0/0 | benchmark_e4_city_age: 1 |\n|                 |    | ge]                                                                                                  |                |       |         |                |                        |                          |\n+-----------------+----+------------------------------------------------------------------------------------------------------+----------------+-------+---------+----------------+------------------------+--------------------------+\n\nTotal database accesses: 151025, total allocated memory: 64\n",
+      "runtime": "SLOTTED",
+      "runtime-impl": "SLOTTED",
+      "version": "25",
+      "DbHits": 0,
+      "Details": "person",
+      "planner-version": "2026.09.0",
+      "runtime-version": "2026.09.0",
+      "Id": 0,
+      "EstimatedRows": 198.4126984126984,
+      "planner": "COST",
+      "PageCacheMisses": 0,
+      "Rows": 18878,
+      "PageCacheHits": 0
+    },
+    "pageCacheMisses": 0,
+    "children": [
+      {
+        "args": {
+          "Details": "PropertiesUsingCachedProperties(Variable(p),Set(CachedProperty(Variable(p),Variable(p),PropertyKeyName(city),NODE_TYPE,false,true), CachedProperty(Variable(p),Variable(p),PropertyKeyName(age),NODE_TYPE,false,true))) AS person",
+          "Id": 1,
+          "PageCacheMisses": 0,
+          "EstimatedRows": 198.4126984126984,
+          "DbHits": 132146,
+          "Rows": 18878,
+          "PageCacheHits": 0
+        },
+        "pageCacheMisses": 0,
+        "children": [
+          {
+            "args": {
+              "Details": "RANGE INDEX p:BenchmarkPerson(city, age) WHERE city = $city AND age > $age, cache[p.city], cache[p.age]",
+              "Id": 2,
+              "UsedIndexes": "benchmark_e4_city_age: 1",
+              "PageCacheMisses": 0,
+              "EstimatedRows": 198.4126984126984,
+              "DbHits": 18879,
+              "Rows": 18878,
+              "PageCacheHits": 0
+            },
+            "pageCacheMisses": 0,
+            "dbHits": 18879,
+            "identifiers": [
+              "p"
+            ],
+            "operatorType": "NodeIndexSeek@neo4j",
+            "rows": 18878,
+            "pageCacheHitRatio": 0.0,
+            "pageCacheHits": 0
+          }
+        ],
+        "dbHits": 132146,
+        "identifiers": [
+          "p",
+          "person"
+        ],
+        "operatorType": "Projection@neo4j",
+        "rows": 18878,
+        "pageCacheHitRatio": 0.0,
+        "pageCacheHits": 0
+      }
+    ],
+    "dbHits": 0,
+    "identifiers": [
+      "p",
+      "person"
+    ],
+    "operatorType": "ProduceResults@neo4j",
+    "rows": 18878,
+    "pageCacheHitRatio": 0.0,
+    "pageCacheHits": 0
+  }
+}

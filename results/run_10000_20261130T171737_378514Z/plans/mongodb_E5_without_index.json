@@ -1,0 +1,167 @@
+{
+  "metrics": {
+    "operators": [
+      "PROJECTION_SIMPLE",
+      "SORT",
+      "COLLSCAN"
+    ],
+    "index_used": false,
+    "docs_examined": 10000,
+    "keys_examined": 0,
+    "profile_server_ms": 3,
+    "result_count": 100
+  },
+  "plan": {
+    "explainVersion": "1",
+    "queryPlanner": {
+      "namespace": "indexing_benchmark.persons",
+      "parsedQuery": {
+        "salary": {
+          "$not": {
+            "$eq": null
+          }
+        }
+      },
+      "indexFilterSet": false,
+      "queryHash": "4D046F1E",
+      "planCacheShapeHash": "4D046F1E",
+      "planCacheKey": "F24F62FB",
+      "optimizationTimeMillis": 0,
+      "maxIndexedOrSolutionsReached": false,
+      "maxIndexedAndSolutionsReached": false,
+      "maxScansToExplodeReached": false,
+      "prunedSimilarIndexes": false,
+      "winningPlan": {
+        "isCached": false,
+        "stage": "PROJECTION_SIMPLE",
+        "transformBy": {
+          "_id": 0
+        },
+        "inputStage": {
+          "stage": "SORT",
+          "sortPattern": {
+            "salary": 1
+          },
+          "memLimit": 104857600,
+          "limitAmount": 100,
+          "type": "simple",
+          "inputStage": {
+            "stage": "COLLSCAN",
+            "filter": {
+              "salary": {
+                "$not": {
+                  "$eq": null
+                }
+              }
+            },
+            "direction": "forward"
+          }
+        }
+      },
+      "rejectedPlans": []
+    },
+    "executionStats": {
+      "executionSuccess": true,
+      "nReturned": 100,
+      "executionTimeMillis": 3,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 10000,
+      "executionStages": {
+        "isCached": false,
+        "stage": "PROJECTION_SIMPLE",
+        "nReturned": 100,
+        "executionTimeMillisEstimate": 0,
+        "works": 10102,
+        "advanced": 100,
+        "needTime": 10001,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "transformBy": {
+          "_id": 0
+        },
+        "inputStage": {
+          "stage": "SORT",
+          "nReturned": 100,
+          "executionTimeMillisEstimate": 0,
+          "works": 10102,
+          "advanced": 100,
+          "needTime": 10001,
+          "needYield": 0,
+          "saveState": 0,
+          "restoreState": 0,
+          "isEOF": 1,
+          "sortPattern": {
+            "salary": 1
+          },
+          "memLimit": 104857600,
+          "limitAmount": 100,
+          "type": "simple",
+          "totalDataSizeSorted": 21611,
+          "usedDisk": false,
+          "spills": 0,
+          "spilledDataStorageSize": 0,
+          "inputStage": {
+            "stage": "COLLSCAN",
+            "filter": {
+              "salary": {
+                "$not": {
+                  "$eq": null
+                }
+              }
+            },
+            "nReturned": 10000,
+            "executionTimeMillisEstimate": 0,
+            "works": 10001,
+            "advanced": 10000,
+            "needTime": 0,
+            "needYield": 0,
+            "saveState": 0,
+            "restoreState": 0,
+            "isEOF": 1,
+            "direction": "forward",
+            "docsExamined": 10000
+          }
+        }
+      }
+    },
+    "queryShapeHash": "836BF49E692F04D51512C7690C8B82556B5325A3CED8C741270DC05B807E9AD3",
+    "command": {
+      "find": "persons",
+      "filter": {
+        "salary": {
+          "$ne": null
+        }
+      },
+      "projection": {
+        "_id": 0
+      },
+      "batchSize": 1000,
+      "sort": {
+        "salary": 1
+      },
+      "limit": 100,
+      "$db": "indexing_benchmark"
+    },
+    "serverInfo": {
+      "host": "bdadbcc9f14d",
+      "port": 27017,
+      "version": "8.0.32",
+      "gitVersion": "f9eb55a7cc900f33a722a5b32a0fdbf54385c749"
+    },
+    "serverParameters": {
+      "internalQueryFacetBufferSizeBytes": 104857600,
+      "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+      "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+      "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+      "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+      "internalQueryProhibitBlockingMergeOnMongoS": 0,
+      "internalQueryMaxAddToSetBytes": 104857600,
+      "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+      "internalQueryFrameworkControl": "trySbeRestricted",
+      "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+    },
+    "ok": 1.0
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "metrics": {
+    "operators": [
+      "PROJECTION_SIMPLE",
+      "FETCH",
+      "IXSCAN"
+    ],
+    "index_used": true,
+    "docs_examined": 299678,
+    "keys_examined": 299678,
+    "profile_server_ms": 250,
+    "result_count": 299678
+  },
+  "plan": {
+    "explainVersion": "1",
+    "queryPlanner": {
+      "namespace": "indexing_benchmark.persons",
+      "parsedQuery": {
+        "city": {
+          "$eq": "Berlin"
+        }
+      },
+      "indexFilterSet": false,
+      "queryHash": "6FBB716F",
+      "planCacheShapeHash": "6FBB716F",
+      "planCacheKey": "77BD1CDE",
+      "optimizationTimeMillis": 0,
+      "maxIndexedOrSolutionsReached": false,
+      "maxIndexedAndSolutionsReached": false,
+      "maxScansToExplodeReached": false,
+      "prunedSimilarIndexes": false,
+      "winningPlan": {
+        "isCached": false,
+        "stage": "PROJECTION_SIMPLE",
+        "transformBy": {
+          "_id": 0
+        },
+        "inputStage": {
+          "stage": "FETCH",
+          "inputStage": {
+            "stage": "IXSCAN",
+            "keyPattern": {
+              "city": 1
+            },
+            "indexName": "benchmark_e2_city",
+            "isMultiKey": false,
+            "multiKeyPaths": {
+              "city": []
+            },
+            "isUnique": false,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "forward",
+            "indexBounds": {
+              "city": [
+                "[\"Berlin\", \"Berlin\"]"
+              ]
+            }
+          }
+        }
+      },
+      "rejectedPlans": []
+    },
+    "executionStats": {
+      "executionSuccess": true,
+      "nReturned": 299678,
+      "executionTimeMillis": 250,
+      "totalKeysExamined": 299678,
+      "totalDocsExamined": 299678,
+      "executionStages": {
+        "isCached": false,
+        "stage": "PROJECTION_SIMPLE",
+        "nReturned": 299678,
+        "executionTimeMillisEstimate": 225,
+        "works": 299679,
+        "advanced": 299678,
+        "needTime": 0,
+        "needYield": 0,
+        "saveState": 12,
+        "restoreState": 12,
+        "isEOF": 1,
+        "transformBy": {
+          "_id": 0
+        },
+        "inputStage": {
+          "stage": "FETCH",
+          "nReturned": 299678,
+          "executionTimeMillisEstimate": 174,
+          "works": 299679,
+          "advanced": 299678,
+          "needTime": 0,
+          "needYield": 0,
+          "saveState": 12,
+          "restoreState": 12,
+          "isEOF": 1,
+          "docsExamined": 299678,
+          "alreadyHasObj": 0,
+          "inputStage": {
+            "stage": "IXSCAN",
+            "nReturned": 299678,
+            "executionTimeMillisEstimate": 73,
+            "works": 299679,
+            "advanced": 299678,
+            "needTime": 0,
+            "needYield": 0,
+            "saveState": 12,
+            "restoreState": 12,
+            "isEOF": 1,
+            "keyPattern": {
+              "city": 1
+            },
+            "indexName": "benchmark_e2_city",
+            "isMultiKey": false,
+            "multiKeyPaths": {
+              "city": []
+            },
+            "isUnique": false,
+            "isSparse": false,
+            "isPartial": false,
+            "indexVersion": 2,
+            "direction": "forward",
+            "indexBounds": {
+              "city": [
+                "[\"Berlin\", \"Berlin\"]"
+              ]
+            },
+            "keysExamined": 299678,
+            "seeks": 1,
+            "dupsTested": 0,
+            "dupsDropped": 0
+          }
+        }
+      }
+    },
+    "queryShapeHash": "07FE135AD011105FC8DFBDEC24ECDA6CEAB8A51FF2FA27FADB7530341B30A874",
+    "command": {
+      "find": "persons",
+      "filter": {
+        "city": "Berlin"
+      },
+      "projection": {
+        "_id": 0
+      },
+      "batchSize": 1000,
+      "$db": "indexing_benchmark"
+    },
+    "serverInfo": {
+      "host": "bdadbcc9f14d",
+      "port": 27017,
+      "version": "8.0.32",
+      "gitVersion": "f9eb55a7cc900f33a722a5b32a0fdbf54385c749"
+    },
+    "serverParameters": {
+      "internalQueryFacetBufferSizeBytes": 104857600,
+      "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+      "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+      "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+      "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+      "internalQueryProhibitBlockingMergeOnMongoS": 0,
+      "internalQueryMaxAddToSetBytes": 104857600,
+      "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+      "internalQueryFrameworkControl": "trySbeRestricted",
+      "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+    },
+    "ok": 1.0
+  }
+}

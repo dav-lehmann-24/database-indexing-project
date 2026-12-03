@@ -1,0 +1,165 @@
+{
+  "metrics": {
+    "operators": [
+      "ProduceResults@neo4j",
+      "Projection@neo4j",
+      "Top@neo4j",
+      "Projection@neo4j",
+      "Filter@neo4j",
+      "NodeByLabelScan@neo4j"
+    ],
+    "index_used": false,
+    "db_hits": 200801,
+    "result_count": 100
+  },
+  "plan": {
+    "args": {
+      "Order": "p.salary ASC",
+      "GlobalMemory": 13464,
+      "planner-impl": "IDP",
+      "Memory": 0,
+      "string-representation": "Cypher 25\n\nPlanner COST\n\nRuntime SLOTTED\n\nRuntime version 2026.09.0\n\n+------------------+----+------------------------------------------------------------------------------------------------------+----------------+--------+---------+----------------+------------------------+--------------+\n| Operator         | Id | Details                                                                                              | Estimated Rows | Rows   | DB Hits | Memory (Bytes) | Page Cache Hits/Misses | Ordered by   |\n+------------------+----+------------------------------------------------------------------------------------------------------+----------------+--------+---------+----------------+------------------------+--------------+\n| +ProduceResults  |  0 | person                                                                                               |            100 |    100 |       0 |              0 |                    0/0 |              |\n| |                +----+------------------------------------------------------------------------------------------------------+----------------+--------+---------+----------------+------------------------+              |\n| +Projection      |  1 | PropertiesUsingCachedProperties(Variable(p),Set(CachedProperty(Variable(p),Variable(p),PropertyKeyNa |            100 |    100 |     800 |                |                    0/0 |              |\n| |                |    | me(salary),NODE_TYPE,false,true))) AS person                                                         |                |        |         |                |                        |              |\n| |                +----+------------------------------------------------------------------------------------------------------+----------------+--------+---------+----------------+------------------------+              |\n| +Top             |  2 | `p.salary` ASC LIMIT 100                                                                             |            100 |    100 |       0 |          13400 |                    0/0 | p.salary ASC |\n| |                +----+------------------------------------------------------------------------------------------------------+----------------+--------+---------+----------------+------------------------+--------------+\n| +Projection      |  3 | cache[p.salary] AS `p.salary`                                                                        |          50000 | 100000 |       0 |                |                    0/0 |              |\n| |                +----+------------------------------------------------------------------------------------------------------+----------------+--------+---------+----------------+------------------------+--------------+\n| +Filter          |  4 | cache[p.salary] IS NOT NULL                                                                          |          50000 | 100000 |  100000 |                |                    0/0 |              |\n| |                +----+------------------------------------------------------------------------------------------------------+----------------+--------+---------+----------------+------------------------+--------------+\n| +NodeByLabelScan |  5 | p:BenchmarkPerson                                                                                    |         100000 | 100000 |  100001 |                |                    0/0 |              |\n+------------------+----+------------------------------------------------------------------------------------------------------+----------------+--------+---------+----------------+------------------------+--------------+\n\nTotal database accesses: 200801, total allocated memory: 13464\n",
+      "runtime": "SLOTTED",
+      "runtime-impl": "SLOTTED",
+      "version": "25",
+      "DbHits": 0,
+      "Details": "person",
+      "planner-version": "2026.09.0",
+      "runtime-version": "2026.09.0",
+      "Id": 0,
+      "EstimatedRows": 100.0,
+      "planner": "COST",
+      "PageCacheMisses": 0,
+      "Rows": 100,
+      "PageCacheHits": 0
+    },
+    "pageCacheMisses": 0,
+    "children": [
+      {
+        "args": {
+          "Order": "p.salary ASC",
+          "Details": "PropertiesUsingCachedProperties(Variable(p),Set(CachedProperty(Variable(p),Variable(p),PropertyKeyName(salary),NODE_TYPE,false,true))) AS person",
+          "Id": 1,
+          "PageCacheMisses": 0,
+          "EstimatedRows": 100.0,
+          "DbHits": 800,
+          "Rows": 100,
+          "PageCacheHits": 0
+        },
+        "pageCacheMisses": 0,
+        "children": [
+          {
+            "args": {
+              "Order": "p.salary ASC",
+              "Details": "`p.salary` ASC LIMIT 100",
+              "Memory": 13400,
+              "Id": 2,
+              "EstimatedRows": 100.0,
+              "PageCacheMisses": 0,
+              "DbHits": 0,
+              "Rows": 100,
+              "PageCacheHits": 0
+            },
+            "pageCacheMisses": 0,
+            "children": [
+              {
+                "args": {
+                  "Details": "cache[p.salary] AS `p.salary`",
+                  "Id": 3,
+                  "PageCacheMisses": 0,
+                  "EstimatedRows": 50000.0,
+                  "DbHits": 0,
+                  "Rows": 100000,
+                  "PageCacheHits": 0
+                },
+                "pageCacheMisses": 0,
+                "children": [
+                  {
+                    "args": {
+                      "Details": "cache[p.salary] IS NOT NULL",
+                      "Id": 4,
+                      "PageCacheMisses": 0,
+                      "EstimatedRows": 50000.0,
+                      "DbHits": 100000,
+                      "Rows": 100000,
+                      "PageCacheHits": 0
+                    },
+                    "pageCacheMisses": 0,
+                    "children": [
+                      {
+                        "args": {
+                          "Details": "p:BenchmarkPerson",
+                          "Id": 5,
+                          "PageCacheMisses": 0,
+                          "EstimatedRows": 100000.0,
+                          "DbHits": 100001,
+                          "Rows": 100000,
+                          "PageCacheHits": 0
+                        },
+                        "pageCacheMisses": 0,
+                        "dbHits": 100001,
+                        "identifiers": [
+                          "p"
+                        ],
+                        "operatorType": "NodeByLabelScan@neo4j",
+                        "rows": 100000,
+                        "pageCacheHitRatio": 0.0,
+                        "pageCacheHits": 0
+                      }
+                    ],
+                    "dbHits": 100000,
+                    "identifiers": [
+                      "p"
+                    ],
+                    "operatorType": "Filter@neo4j",
+                    "rows": 100000,
+                    "pageCacheHitRatio": 0.0,
+                    "pageCacheHits": 0
+                  }
+                ],
+                "dbHits": 0,
+                "identifiers": [
+                  "p",
+                  "`p.salary`"
+                ],
+                "operatorType": "Projection@neo4j",
+                "rows": 100000,
+                "pageCacheHitRatio": 0.0,
+                "pageCacheHits": 0
+              }
+            ],
+            "dbHits": 0,
+            "identifiers": [
+              "p",
+              "`p.salary`"
+            ],
+            "operatorType": "Top@neo4j",
+            "rows": 100,
+            "pageCacheHitRatio": 0.0,
+            "pageCacheHits": 0
+          }
+        ],
+        "dbHits": 800,
+        "identifiers": [
+          "p",
+          "`p.salary`",
+          "person"
+        ],
+        "operatorType": "Projection@neo4j",
+        "rows": 100,
+        "pageCacheHitRatio": 0.0,
+        "pageCacheHits": 0
+      }
+    ],
+    "dbHits": 0,
+    "identifiers": [
+      "p",
+      "`p.salary`",
+      "person"
+    ],
+    "operatorType": "ProduceResults@neo4j",
+    "rows": 100,
+    "pageCacheHitRatio": 0.0,
+    "pageCacheHits": 0
+  }
+}

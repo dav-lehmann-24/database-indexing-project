@@ -1,0 +1,21 @@
+database,dataset_size,experiment,query_name,condition,median_ms,mean_ms,stdev_ms,result_count,index_used,operators,docs_examined,keys_examined,db_hits,profile_server_ms
+mongodb,1000,E1,email_equality,with_index,1.07055,1.0644366666666667,0.1125544051845008,1,True,PROJECTION_SIMPLE | FETCH | IXSCAN,1,1,,0
+mongodb,1000,E1,email_equality,without_index,1.67515,1.7004466666666667,0.25695923698373707,1,False,PROJECTION_SIMPLE | COLLSCAN,1000,0,,0
+mongodb,1000,E2,city_equality,with_index,2.24855,2.318686666666667,0.42734850651779344,282,True,PROJECTION_SIMPLE | FETCH | IXSCAN,282,282,,0
+mongodb,1000,E2,city_equality,without_index,1.68335,1.73504,0.1756622103297435,282,False,PROJECTION_SIMPLE | COLLSCAN,1000,0,,0
+mongodb,1000,E3,salary_range,with_index,1.2477,1.2559433333333334,0.09868695432539698,95,True,PROJECTION_SIMPLE | FETCH | IXSCAN,95,95,,0
+mongodb,1000,E3,salary_range,without_index,1.7422499999999999,1.8442566666666667,0.3798448192066872,95,False,PROJECTION_SIMPLE | COLLSCAN,1000,0,,0
+mongodb,1000,E4,city_age_combined,with_index,1.3654000000000002,1.38214,0.11531476144404301,174,True,PROJECTION_SIMPLE | FETCH | IXSCAN,174,174,,0
+mongodb,1000,E4,city_age_combined,without_index,1.7131,1.7313966666666667,0.17555595528714374,174,False,PROJECTION_SIMPLE | COLLSCAN,1000,0,,0
+mongodb,1000,E5,salary_top_100,with_index,1.58235,1.6206233333333333,0.21893272732041236,100,True,LIMIT | PROJECTION_SIMPLE | FETCH | IXSCAN,100,100,,0
+mongodb,1000,E5,salary_top_100,without_index,1.7020499999999998,1.7825,0.21035238906702936,100,False,PROJECTION_SIMPLE | SORT | COLLSCAN,1000,0,,0
+neo4j,1000,E1,email_equality,with_index,1.92395,2.2149266666666665,1.1228281389461148,1,True,ProduceResults@neo4j | Projection@neo4j | NodeIndexSeek@neo4j,,,10,
+neo4j,1000,E1,email_equality,without_index,1.8216,1.94762,0.546209078574534,1,False,ProduceResults@neo4j | Projection@neo4j | Filter@neo4j | NodeByLabelScan@neo4j,,,2010,
+neo4j,1000,E2,city_equality,with_index,11.478100000000001,11.547333333333333,0.794920878011674,282,True,ProduceResults@neo4j | Projection@neo4j | NodeIndexSeek@neo4j,,,2539,
+neo4j,1000,E2,city_equality,without_index,11.67135,11.832236666666667,0.8991776052875066,282,False,ProduceResults@neo4j | Projection@neo4j | Filter@neo4j | NodeByLabelScan@neo4j,,,4539,
+neo4j,1000,E3,salary_range,with_index,5.2651,5.43293,0.6778721795645447,95,True,ProduceResults@neo4j | Projection@neo4j | NodeIndexSeekByRange@neo4j,,,856,
+neo4j,1000,E3,salary_range,without_index,5.14825,5.22493,0.5643049237779164,95,False,ProduceResults@neo4j | Projection@neo4j | Filter@neo4j | NodeByLabelScan@neo4j,,,2761,
+neo4j,1000,E4,city_age_combined,with_index,8.18215,8.57608,1.1436078561079073,174,True,ProduceResults@neo4j | Projection@neo4j | NodeIndexSeek@neo4j,,,1393,
+neo4j,1000,E4,city_age_combined,without_index,7.7142,7.834163333333334,0.7584222349985725,174,False,ProduceResults@neo4j | Projection@neo4j | Filter@neo4j | NodeByLabelScan@neo4j,,,3849,
+neo4j,1000,E5,salary_top_100,with_index,5.087400000000001,5.21262,0.5627424341316495,100,True,ProduceResults@neo4j | Projection@neo4j | Limit@neo4j | NodeIndexScan@neo4j,,,902,
+neo4j,1000,E5,salary_top_100,without_index,5.309150000000001,5.452356666666667,0.6320641950610404,100,False,ProduceResults@neo4j | Projection@neo4j | Top@neo4j | Projection@neo4j | Filter@neo4j | NodeByLabelScan@neo4j,,,2801,

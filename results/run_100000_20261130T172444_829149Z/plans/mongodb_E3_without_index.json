@@ -1,0 +1,153 @@
+{
+  "metrics": {
+    "operators": [
+      "PROJECTION_SIMPLE",
+      "COLLSCAN"
+    ],
+    "index_used": false,
+    "docs_examined": 100000,
+    "keys_examined": 0,
+    "profile_server_ms": 29,
+    "result_count": 8726
+  },
+  "plan": {
+    "explainVersion": "1",
+    "queryPlanner": {
+      "namespace": "indexing_benchmark.persons",
+      "parsedQuery": {
+        "$and": [
+          {
+            "salary": {
+              "$lte": 60000
+            }
+          },
+          {
+            "salary": {
+              "$gte": 50000
+            }
+          }
+        ]
+      },
+      "indexFilterSet": false,
+      "queryHash": "9F963BA2",
+      "planCacheShapeHash": "9F963BA2",
+      "planCacheKey": "6C8D16AA",
+      "optimizationTimeMillis": 0,
+      "maxIndexedOrSolutionsReached": false,
+      "maxIndexedAndSolutionsReached": false,
+      "maxScansToExplodeReached": false,
+      "prunedSimilarIndexes": false,
+      "winningPlan": {
+        "isCached": false,
+        "stage": "PROJECTION_SIMPLE",
+        "transformBy": {
+          "_id": 0
+        },
+        "inputStage": {
+          "stage": "COLLSCAN",
+          "filter": {
+            "$and": [
+              {
+                "salary": {
+                  "$lte": 60000
+                }
+              },
+              {
+                "salary": {
+                  "$gte": 50000
+                }
+              }
+            ]
+          },
+          "direction": "forward"
+        }
+      },
+      "rejectedPlans": []
+    },
+    "executionStats": {
+      "executionSuccess": true,
+      "nReturned": 8726,
+      "executionTimeMillis": 29,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 100000,
+      "executionStages": {
+        "isCached": false,
+        "stage": "PROJECTION_SIMPLE",
+        "nReturned": 8726,
+        "executionTimeMillisEstimate": 22,
+        "works": 100001,
+        "advanced": 8726,
+        "needTime": 91274,
+        "needYield": 0,
+        "saveState": 1,
+        "restoreState": 1,
+        "isEOF": 1,
+        "transformBy": {
+          "_id": 0
+        },
+        "inputStage": {
+          "stage": "COLLSCAN",
+          "filter": {
+            "$and": [
+              {
+                "salary": {
+                  "$lte": 60000
+                }
+              },
+              {
+                "salary": {
+                  "$gte": 50000
+                }
+              }
+            ]
+          },
+          "nReturned": 8726,
+          "executionTimeMillisEstimate": 22,
+          "works": 100001,
+          "advanced": 8726,
+          "needTime": 91274,
+          "needYield": 0,
+          "saveState": 1,
+          "restoreState": 1,
+          "isEOF": 1,
+          "direction": "forward",
+          "docsExamined": 100000
+        }
+      }
+    },
+    "queryShapeHash": "73BBD43DC4A08E13144907CB73439BF64FB7632ED098FBFCC4660692EA7F41A3",
+    "command": {
+      "find": "persons",
+      "filter": {
+        "salary": {
+          "$gte": 50000,
+          "$lte": 60000
+        }
+      },
+      "projection": {
+        "_id": 0
+      },
+      "batchSize": 1000,
+      "$db": "indexing_benchmark"
+    },
+    "serverInfo": {
+      "host": "bdadbcc9f14d",
+      "port": 27017,
+      "version": "8.0.32",
+      "gitVersion": "f9eb55a7cc900f33a722a5b32a0fdbf54385c749"
+    },
+    "serverParameters": {
+      "internalQueryFacetBufferSizeBytes": 104857600,
+      "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+      "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+      "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+      "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+      "internalQueryProhibitBlockingMergeOnMongoS": 0,
+      "internalQueryMaxAddToSetBytes": 104857600,
+      "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+      "internalQueryFrameworkControl": "trySbeRestricted",
+      "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+    },
+    "ok": 1.0
+  }
+}

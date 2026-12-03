@@ -1,0 +1,89 @@
+{
+  "metrics": {
+    "operators": [
+      "ProduceResults@neo4j",
+      "Projection@neo4j",
+      "NodeIndexSeek@neo4j"
+    ],
+    "index_used": true,
+    "db_hits": 2697103,
+    "result_count": 299678
+  },
+  "plan": {
+    "args": {
+      "GlobalMemory": 64,
+      "planner-impl": "IDP",
+      "Memory": 0,
+      "string-representation": "Cypher 25\n\nPlanner COST\n\nRuntime SLOTTED\n\nRuntime version 2026.09.0\n\n+-----------------+----+------------------------------------------------------------------------------------------------------+----------------+--------+---------+----------------+------------------------+----------------------+\n| Operator        | Id | Details                                                                                              | Estimated Rows | Rows   | DB Hits | Memory (Bytes) | Page Cache Hits/Misses | Indexes Used         |\n+-----------------+----+------------------------------------------------------------------------------------------------------+----------------+--------+---------+----------------+------------------------+----------------------+\n| +ProduceResults |  0 | person                                                                                               |         125000 | 299678 |       0 |              0 |                    0/0 |                      |\n| |               +----+------------------------------------------------------------------------------------------------------+----------------+--------+---------+----------------+------------------------+----------------------+\n| +Projection     |  1 | PropertiesUsingCachedProperties(Variable(p),Set(CachedProperty(Variable(p),Variable(p),PropertyKeyNa |         125000 | 299678 | 2397424 |                |                    0/0 |                      |\n| |               |    | me(city),NODE_TYPE,false,true))) AS person                                                           |                |        |         |                |                        |                      |\n| |               +----+------------------------------------------------------------------------------------------------------+----------------+--------+---------+----------------+------------------------+----------------------+\n| +NodeIndexSeek  |  2 | RANGE INDEX p:BenchmarkPerson(city) WHERE city = $city, cache[p.city]                                |         125000 | 299678 |  299679 |                |                    0/0 | benchmark_e2_city: 1 |\n+-----------------+----+------------------------------------------------------------------------------------------------------+----------------+--------+---------+----------------+------------------------+----------------------+\n\nTotal database accesses: 2697103, total allocated memory: 64\n",
+      "runtime": "SLOTTED",
+      "runtime-impl": "SLOTTED",
+      "version": "25",
+      "DbHits": 0,
+      "Details": "person",
+      "planner-version": "2026.09.0",
+      "runtime-version": "2026.09.0",
+      "Id": 0,
+      "EstimatedRows": 125000.0,
+      "planner": "COST",
+      "PageCacheMisses": 0,
+      "Rows": 299678,
+      "PageCacheHits": 0
+    },
+    "pageCacheMisses": 0,
+    "children": [
+      {
+        "args": {
+          "Details": "PropertiesUsingCachedProperties(Variable(p),Set(CachedProperty(Variable(p),Variable(p),PropertyKeyName(city),NODE_TYPE,false,true))) AS person",
+          "Id": 1,
+          "PageCacheMisses": 0,
+          "EstimatedRows": 125000.0,
+          "DbHits": 2397424,
+          "Rows": 299678,
+          "PageCacheHits": 0
+        },
+        "pageCacheMisses": 0,
+        "children": [
+          {
+            "args": {
+              "Details": "RANGE INDEX p:BenchmarkPerson(city) WHERE city = $city, cache[p.city]",
+              "Id": 2,
+              "UsedIndexes": "benchmark_e2_city: 1",
+              "PageCacheMisses": 0,
+              "EstimatedRows": 125000.0,
+              "DbHits": 299679,
+              "Rows": 299678,
+              "PageCacheHits": 0
+            },
+            "pageCacheMisses": 0,
+            "dbHits": 299679,
+            "identifiers": [
+              "p"
+            ],
+            "operatorType": "NodeIndexSeek@neo4j",
+            "rows": 299678,
+            "pageCacheHitRatio": 0.0,
+            "pageCacheHits": 0
+          }
+        ],
+        "dbHits": 2397424,
+        "identifiers": [
+          "p",
+          "person"
+        ],
+        "operatorType": "Projection@neo4j",
+        "rows": 299678,
+        "pageCacheHitRatio": 0.0,
+        "pageCacheHits": 0
+      }
+    ],
+    "dbHits": 0,
+    "identifiers": [
+      "p",
+      "person"
+    ],
+    "operatorType": "ProduceResults@neo4j",
+    "rows": 299678,
+    "pageCacheHitRatio": 0.0,
+    "pageCacheHits": 0
+  }
+}

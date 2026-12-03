@@ -1,0 +1,23 @@
+{
+  "started_utc": "20261130T173127_088304Z",
+  "status": "complete",
+  "settings": {
+    "count": 1000000,
+    "database": "both",
+    "query": "all",
+    "warmups": 5,
+    "repetitions": 30,
+    "indexed_first": false
+  },
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.13.14",
+  "drivers": {
+    "pymongo": "4.20.2",
+    "neo4j": "6.4.1"
+  },
+  "batch_size": 1000,
+  "database_versions": {
+    "mongodb": "8.0.32",
+    "neo4j": "Neo4j/2026.09.0"
+  }
+}

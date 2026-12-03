@@ -1,0 +1,153 @@
+{
+  "metrics": {
+    "operators": [
+      "PROJECTION_SIMPLE",
+      "COLLSCAN"
+    ],
+    "index_used": false,
+    "docs_examined": 1000,
+    "keys_examined": 0,
+    "profile_server_ms": 0,
+    "result_count": 174
+  },
+  "plan": {
+    "explainVersion": "1",
+    "queryPlanner": {
+      "namespace": "indexing_benchmark.persons",
+      "parsedQuery": {
+        "$and": [
+          {
+            "city": {
+              "$eq": "Berlin"
+            }
+          },
+          {
+            "age": {
+              "$gt": 40
+            }
+          }
+        ]
+      },
+      "indexFilterSet": false,
+      "queryHash": "18D31A05",
+      "planCacheShapeHash": "18D31A05",
+      "planCacheKey": "E106BEA1",
+      "optimizationTimeMillis": 0,
+      "maxIndexedOrSolutionsReached": false,
+      "maxIndexedAndSolutionsReached": false,
+      "maxScansToExplodeReached": false,
+      "prunedSimilarIndexes": false,
+      "winningPlan": {
+        "isCached": false,
+        "stage": "PROJECTION_SIMPLE",
+        "transformBy": {
+          "_id": 0
+        },
+        "inputStage": {
+          "stage": "COLLSCAN",
+          "filter": {
+            "$and": [
+              {
+                "city": {
+                  "$eq": "Berlin"
+                }
+              },
+              {
+                "age": {
+                  "$gt": 40
+                }
+              }
+            ]
+          },
+          "direction": "forward"
+        }
+      },
+      "rejectedPlans": []
+    },
+    "executionStats": {
+      "executionSuccess": true,
+      "nReturned": 174,
+      "executionTimeMillis": 0,
+      "totalKeysExamined": 0,
+      "totalDocsExamined": 1000,
+      "executionStages": {
+        "isCached": false,
+        "stage": "PROJECTION_SIMPLE",
+        "nReturned": 174,
+        "executionTimeMillisEstimate": 0,
+        "works": 1001,
+        "advanced": 174,
+        "needTime": 826,
+        "needYield": 0,
+        "saveState": 0,
+        "restoreState": 0,
+        "isEOF": 1,
+        "transformBy": {
+          "_id": 0
+        },
+        "inputStage": {
+          "stage": "COLLSCAN",
+          "filter": {
+            "$and": [
+              {
+                "city": {
+                  "$eq": "Berlin"
+                }
+              },
+              {
+                "age": {
+                  "$gt": 40
+                }
+              }
+            ]
+          },
+          "nReturned": 174,
+          "executionTimeMillisEstimate": 0,
+          "works": 1001,
+          "advanced": 174,
+          "needTime": 826,
+          "needYield": 0,
+          "saveState": 0,
+          "restoreState": 0,
+          "isEOF": 1,
+          "direction": "forward",
+          "docsExamined": 1000
+        }
+      }
+    },
+    "queryShapeHash": "51AF892D4C6C6FAB4FD1AC3A7A050F903C60C9435D8292EF77DEDF674ADB4A15",
+    "command": {
+      "find": "persons",
+      "filter": {
+        "city": "Berlin",
+        "age": {
+          "$gt": 40
+        }
+      },
+      "projection": {
+        "_id": 0
+      },
+      "batchSize": 1000,
+      "$db": "indexing_benchmark"
+    },
+    "serverInfo": {
+      "host": "bdadbcc9f14d",
+      "port": 27017,
+      "version": "8.0.32",
+      "gitVersion": "f9eb55a7cc900f33a722a5b32a0fdbf54385c749"
+    },
+    "serverParameters": {
+      "internalQueryFacetBufferSizeBytes": 104857600,
+      "internalQueryFacetMaxOutputDocSizeBytes": 104857600,
+      "internalLookupStageIntermediateDocumentMaxSizeBytes": 104857600,
+      "internalDocumentSourceGroupMaxMemoryBytes": 104857600,
+      "internalQueryMaxBlockingSortMemoryUsageBytes": 104857600,
+      "internalQueryProhibitBlockingMergeOnMongoS": 0,
+      "internalQueryMaxAddToSetBytes": 104857600,
+      "internalDocumentSourceSetWindowFieldsMaxMemoryBytes": 104857600,
+      "internalQueryFrameworkControl": "trySbeRestricted",
+      "internalQueryPlannerIgnoreIndexWithCollationForRegex": 1
+    },
+    "ok": 1.0
+  }
+}

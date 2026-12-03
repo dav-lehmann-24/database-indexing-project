@@ -1,0 +1,111 @@
+{
+  "metrics": {
+    "operators": [
+      "ProduceResults@neo4j",
+      "Projection@neo4j",
+      "Filter@neo4j",
+      "NodeByLabelScan@neo4j"
+    ],
+    "index_used": false,
+    "db_hits": 200010,
+    "result_count": 1
+  },
+  "plan": {
+    "args": {
+      "GlobalMemory": 64,
+      "planner-impl": "IDP",
+      "Memory": 0,
+      "string-representation": "Cypher 25\n\nPlanner COST\n\nRuntime SLOTTED\n\nRuntime version 2026.09.0\n\n+------------------+----+-------------------------+----------------+--------+---------+----------------+------------------------+\n| Operator         | Id | Details                 | Estimated Rows | Rows   | DB Hits | Memory (Bytes) | Page Cache Hits/Misses |\n+------------------+----+-------------------------+----------------+--------+---------+----------------+------------------------+\n| +ProduceResults  |  0 | person                  |           5000 |      1 |       0 |              0 |                    0/0 |\n| |                +----+-------------------------+----------------+--------+---------+----------------+------------------------+\n| +Projection      |  1 | properties(p) AS person |           5000 |      1 |       9 |                |                    0/0 |\n| |                +----+-------------------------+----------------+--------+---------+----------------+------------------------+\n| +Filter          |  2 | p.email = $email        |           5000 |      1 |  100000 |                |                    0/0 |\n| |                +----+-------------------------+----------------+--------+---------+----------------+------------------------+\n| +NodeByLabelScan |  3 | p:BenchmarkPerson       |         100000 | 100000 |  100001 |                |                    0/0 |\n+------------------+----+-------------------------+----------------+--------+---------+----------------+------------------------+\n\nTotal database accesses: 200010, total allocated memory: 64\n",
+      "runtime": "SLOTTED",
+      "runtime-impl": "SLOTTED",
+      "version": "25",
+      "DbHits": 0,
+      "Details": "person",
+      "planner-version": "2026.09.0",
+      "runtime-version": "2026.09.0",
+      "Id": 0,
+      "EstimatedRows": 5000.0,
+      "planner": "COST",
+      "PageCacheMisses": 0,
+      "Rows": 1,
+      "PageCacheHits": 0
+    },
+    "pageCacheMisses": 0,
+    "children": [
+      {
+        "args": {
+          "Details": "properties(p) AS person",
+          "Id": 1,
+          "PageCacheMisses": 0,
+          "EstimatedRows": 5000.0,
+          "DbHits": 9,
+          "Rows": 1,
+          "PageCacheHits": 0
+        },
+        "pageCacheMisses": 0,
+        "children": [
+          {
+            "args": {
+              "Details": "p.email = $email",
+              "Id": 2,
+              "PageCacheMisses": 0,
+              "EstimatedRows": 5000.0,
+              "DbHits": 100000,
+              "Rows": 1,
+              "PageCacheHits": 0
+            },
+            "pageCacheMisses": 0,
+            "children": [
+              {
+                "args": {
+                  "Details": "p:BenchmarkPerson",
+                  "Id": 3,
+                  "PageCacheMisses": 0,
+                  "EstimatedRows": 100000.0,
+                  "DbHits": 100001,
+                  "Rows": 100000,
+                  "PageCacheHits": 0
+                },
+                "pageCacheMisses": 0,
+                "dbHits": 100001,
+                "identifiers": [
+                  "p"
+                ],
+                "operatorType": "NodeByLabelScan@neo4j",
+                "rows": 100000,
+                "pageCacheHitRatio": 0.0,
+                "pageCacheHits": 0
+              }
+            ],
+            "dbHits": 100000,
+            "identifiers": [
+              "p"
+            ],
+            "operatorType": "Filter@neo4j",
+            "rows": 1,
+            "pageCacheHitRatio": 0.0,
+            "pageCacheHits": 0
+          }
+        ],
+        "dbHits": 9,
+        "identifiers": [
+          "p",
+          "person"
+        ],
+        "operatorType": "Projection@neo4j",
+        "rows": 1,
+        "pageCacheHitRatio": 0.0,
+        "pageCacheHits": 0
+      }
+    ],
+    "dbHits": 0,
+    "identifiers": [
+      "p",
+      "person"
+    ],
+    "operatorType": "ProduceResults@neo4j",
+    "rows": 1,
+    "pageCacheHitRatio": 0.0,
+    "pageCacheHits": 0
+  }
+}

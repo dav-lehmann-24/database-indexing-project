@@ -1,0 +1,111 @@
+{
+  "metrics": {
+    "operators": [
+      "ProduceResults@neo4j",
+      "Projection@neo4j",
+      "Filter@neo4j",
+      "NodeByLabelScan@neo4j"
+    ],
+    "index_used": false,
+    "db_hits": 269809,
+    "result_count": 8726
+  },
+  "plan": {
+    "args": {
+      "GlobalMemory": 64,
+      "planner-impl": "IDP",
+      "Memory": 0,
+      "string-representation": "Cypher 25\n\nPlanner COST\n\nRuntime SLOTTED\n\nRuntime version 2026.09.0\n\n+------------------+----+------------------------------------------------------------------------------------------------------+----------------+--------+---------+----------------+------------------------+\n| Operator         | Id | Details                                                                                              | Estimated Rows | Rows   | DB Hits | Memory (Bytes) | Page Cache Hits/Misses |\n+------------------+----+------------------------------------------------------------------------------------------------------+----------------+--------+---------+----------------+------------------------+\n| +ProduceResults  |  0 | person                                                                                               |          25000 |   8726 |       0 |              0 |                    0/0 |\n| |                +----+------------------------------------------------------------------------------------------------------+----------------+--------+---------+----------------+------------------------+\n| +Projection      |  1 | PropertiesUsingCachedProperties(Variable(p),Set(CachedProperty(Variable(p),Variable(p),PropertyKeyNa |          25000 |   8726 |   69808 |                |                    0/0 |\n| |                |    | me(salary),NODE_TYPE,true,true))) AS person                                                          |                |        |         |                |                        |\n| |                +----+------------------------------------------------------------------------------------------------------+----------------+--------+---------+----------------+------------------------+\n| +Filter          |  2 | (cache[p.salary] >= $low AND cache[p.salary] <= $high)                                               |          25000 |   8726 |  100000 |                |                    0/0 |\n| |                +----+------------------------------------------------------------------------------------------------------+----------------+--------+---------+----------------+------------------------+\n| +NodeByLabelScan |  3 | p:BenchmarkPerson                                                                                    |         100000 | 100000 |  100001 |                |                    0/0 |\n+------------------+----+------------------------------------------------------------------------------------------------------+----------------+--------+---------+----------------+------------------------+\n\nTotal database accesses: 269809, total allocated memory: 64\n",
+      "runtime": "SLOTTED",
+      "runtime-impl": "SLOTTED",
+      "version": "25",
+      "DbHits": 0,
+      "Details": "person",
+      "planner-version": "2026.09.0",
+      "runtime-version": "2026.09.0",
+      "Id": 0,
+      "EstimatedRows": 25000.0,
+      "planner": "COST",
+      "PageCacheMisses": 0,
+      "Rows": 8726,
+      "PageCacheHits": 0
+    },
+    "pageCacheMisses": 0,
+    "children": [
+      {
+        "args": {
+          "Details": "PropertiesUsingCachedProperties(Variable(p),Set(CachedProperty(Variable(p),Variable(p),PropertyKeyName(salary),NODE_TYPE,true,true))) AS person",
+          "Id": 1,
+          "PageCacheMisses": 0,
+          "EstimatedRows": 25000.0,
+          "DbHits": 69808,
+          "Rows": 8726,
+          "PageCacheHits": 0
+        },
+        "pageCacheMisses": 0,
+        "children": [
+          {
+            "args": {
+              "Details": "(cache[p.salary] >= $low AND cache[p.salary] <= $high)",
+              "Id": 2,
+              "PageCacheMisses": 0,
+              "EstimatedRows": 25000.0,
+              "DbHits": 100000,
+              "Rows": 8726,
+              "PageCacheHits": 0
+            },
+            "pageCacheMisses": 0,
+            "children": [
+              {
+                "args": {
+                  "Details": "p:BenchmarkPerson",
+                  "Id": 3,
+                  "PageCacheMisses": 0,
+                  "EstimatedRows": 100000.0,
+                  "DbHits": 100001,
+                  "Rows": 100000,
+                  "PageCacheHits": 0
+                },
+                "pageCacheMisses": 0,
+                "dbHits": 100001,
+                "identifiers": [
+                  "p"
+                ],
+                "operatorType": "NodeByLabelScan@neo4j",
+                "rows": 100000,
+                "pageCacheHitRatio": 0.0,
+                "pageCacheHits": 0
+              }
+            ],
+            "dbHits": 100000,
+            "identifiers": [
+              "p"
+            ],
+            "operatorType": "Filter@neo4j",
+            "rows": 8726,
+            "pageCacheHitRatio": 0.0,
+            "pageCacheHits": 0
+          }
+        ],
+        "dbHits": 69808,
+        "identifiers": [
+          "p",
+          "person"
+        ],
+        "operatorType": "Projection@neo4j",
+        "rows": 8726,
+        "pageCacheHitRatio": 0.0,
+        "pageCacheHits": 0
+      }
+    ],
+    "dbHits": 0,
+    "identifiers": [
+      "p",
+      "person"
+    ],
+    "operatorType": "ProduceResults@neo4j",
+    "rows": 8726,
+    "pageCacheHitRatio": 0.0,
+    "pageCacheHits": 0
+  }
+}
